@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aggregator only: "mvn package" in the root builds all three modules.
+     Every module is also a standalone Maven project (part-a opens on its own in NetBeans). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>rs.vozni355</groupId>
+    <artifactId>vozni-park-355</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>Vozni park 355/2026</name>
+
+    <modules>
+        <module>part-a</module>
+        <module>part-b</module>
+        <module>load-client</module>
+    </modules>
+</project>

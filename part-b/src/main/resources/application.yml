@@ -1,0 +1,50 @@
+# Part B - index 355/2026
+server:
+  port: 8082
+
+spring:
+  application:
+    name: vozni-park-b
+  datasource:
+    url: jdbc:mysql://localhost:3306/vozni_park_355?useSSL=false&allowPublicKeyRetrieval=true
+    username: vp355
+    password: vp355pass
+    hikari:
+      maximum-pool-size: 10
+      # MySQL default, written out so it's obvious what we run with
+      transaction-isolation: TRANSACTION_REPEATABLE_READ
+  jpa:
+    # the schema comes from db/schema.sql, Hibernate is only allowed to check it
+    hibernate:
+      ddl-auto: validate
+    # no lazy loading from controllers, everything the DTO needs is fetched in the service
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    # SQL from Hibernate, used for the A/B comparison in the docs
+    org.hibernate.SQL: DEBUG
+    # uncomment to also see bound parameter values
+    # org.hibernate.orm.jdbc.bind: TRACE
+
+app:
+  # none | pessimistic | optimistic
+  lock-mode: pessimistic
+  # pause between the overlap check and the insert, same as in Part A
+  race-delay-ms: 30
+  # c = 5 (last digit of 355): 5000 + c*1000 km, 3 + (c mod 4) days, 10 + c vehicles, c odd -> 2 active
+  rules:
+    service-threshold-km: 10000
+    max-reservation-days: 4
+    fleet-capacity: 15
+    max-active-reservations-per-user: 2

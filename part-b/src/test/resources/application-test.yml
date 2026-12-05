@@ -1,0 +1,15 @@
+# Tests run against a real MySQL (separate database), because the whole point of
+# ddl-auto=validate is to check the entities against the real schema.sql.
+# Paths are relative to part-b/, which is the working dir for mvn and IntelliJ.
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/vozni_park_355_test?useSSL=false&allowPublicKeyRetrieval=true
+  sql:
+    init:
+      mode: always
+      schema-locations: file:../db/schema.sql
+      data-locations: file:../db/data.sql
+
+logging:
+  level:
+    org.hibernate.SQL: INFO
